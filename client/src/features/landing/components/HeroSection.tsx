@@ -66,11 +66,6 @@ export function HeroSection({ onNominate }: HeroSectionProps) {
         {/* Hero Content */}
         <div className="relative z-10 mx-auto grid max-w-7xl items-center px-4 sm:px-6 lg:grid-cols-12 lg:px-10">
           <div className="min-w-0 space-y-6 sm:space-y-7 lg:col-span-7">
-            <div className="inline-flex items-center gap-2.5 rounded-full border border-white/15 bg-[#2A104F]/80 px-3.5 py-1.5 text-[11px] font-bold tracking-[0.2em] text-purple-100 uppercase backdrop-blur-xs sm:px-4 sm:text-xs">
-              <span className="size-2 rounded-full bg-[#F59E0B]" aria-hidden="true" />
-              OCAI AWARDS 2026
-            </div>
-
             <h1 className="font-heading text-[34px] leading-[1.12] font-extrabold tracking-[-0.03em] sm:text-5xl lg:text-[62px]">
               Recognizing <br />
               Outstanding{" "}

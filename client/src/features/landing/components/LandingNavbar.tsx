@@ -163,7 +163,7 @@ export function LandingNavbar() {
             side="right"
             className="w-[82vw] max-w-72 border-l border-white/10 bg-[#1B0933] text-white"
           >
-            <div className="flex flex-col gap-6 pt-8">
+            <div className="flex flex-col gap-6 px-6 pt-8 pb-6">
               <AppLogo variant="dark" to="/" />
               <nav className="flex flex-col gap-2">
                 {navLinks.map((item) => (

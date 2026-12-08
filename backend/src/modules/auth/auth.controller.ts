@@ -7,18 +7,26 @@ import { authService } from "./auth.service.js"
 import type { LoginInput, RegisterInput } from "./auth.validation.js"
 
 const ACCESS_COOKIE_NAME = "ocai_access_token"
+const COOKIE_MAX_AGE_MS = 7 * 24 * 60 * 60 * 1000
+
+function getAuthCookieOptions(req: Request, withMaxAge = true) {
+  const forwardedProto = req.get("x-forwarded-proto")?.split(",")[0]?.trim()
+  const isHttpsRequest = req.secure || forwardedProto === "https"
+
+  return {
+    httpOnly: true,
+    sameSite: "lax" as const,
+    secure: env.NODE_ENV === "production" && isHttpsRequest,
+    ...(withMaxAge ? { maxAge: COOKIE_MAX_AGE_MS } : {}),
+  }
+}
 
 export const registerController = asyncHandler(
   async (req: Request, res: Response) => {
     const payload = req.body as RegisterInput
     const result = await authService.register(payload)
 
-    res.cookie(ACCESS_COOKIE_NAME, result.accessToken, {
-      httpOnly: true,
-      sameSite: "lax",
-      secure: env.NODE_ENV === "production",
-      maxAge: 7 * 24 * 60 * 60 * 1000,
-    })
+    res.cookie(ACCESS_COOKIE_NAME, result.accessToken, getAuthCookieOptions(req))
 
     return sendSuccess(res, {
       statusCode: 201,
@@ -33,12 +41,7 @@ export const loginController = asyncHandler(
     const payload = req.body as LoginInput
     const result = await authService.login(payload)
 
-    res.cookie(ACCESS_COOKIE_NAME, result.accessToken, {
-      httpOnly: true,
-      sameSite: "lax",
-      secure: env.NODE_ENV === "production",
-      maxAge: 7 * 24 * 60 * 60 * 1000,
-    })
+    res.cookie(ACCESS_COOKIE_NAME, result.accessToken, getAuthCookieOptions(req))
 
     return sendSuccess(res, {
       statusCode: 200,
@@ -65,12 +68,8 @@ export const meController = asyncHandler(
 )
 
 export const logoutController = asyncHandler(
-  async (_req: Request, res: Response) => {
-    res.clearCookie(ACCESS_COOKIE_NAME, {
-      httpOnly: true,
-      sameSite: "lax",
-      secure: env.NODE_ENV === "production",
-    })
+  async (req: Request, res: Response) => {
+    res.clearCookie(ACCESS_COOKIE_NAME, getAuthCookieOptions(req, false))
 
     return sendSuccess(res, {
       statusCode: 200,

@@ -7,9 +7,9 @@ async function startServer() {
   console.log("MongoDB connected successfully")
 
   const app = createApp()
-  const server = app.listen(env.PORT, () => {
+  const server = app.listen(env.PORT, env.HOST, () => {
     console.log(
-      `OCAI Awards 2026 backend listening on http://localhost:${env.PORT} (${env.NODE_ENV})`
+      `OCAI Awards 2026 backend listening on http://${env.HOST}:${env.PORT} (${env.NODE_ENV})`
     )
   })
 

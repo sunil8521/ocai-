@@ -5,6 +5,7 @@ const envSchema = z.object({
   NODE_ENV: z
     .enum(["development", "test", "production"])
     .default("development"),
+  HOST: z.string().min(1).default("0.0.0.0"),
   PORT: z.coerce.number().int().positive().default(5000),
   MONGODB_URI: z
     .string()
@@ -21,6 +22,7 @@ const envSchema = z.object({
 
 const rawEnv = {
   NODE_ENV: process.env.NODE_ENV,
+  HOST: process.env.HOST,
   PORT: process.env.PORT,
   MONGODB_URI: process.env.MONGODB_URI,
   JWT_SECRET: process.env.JWT_SECRET,

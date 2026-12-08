@@ -168,9 +168,9 @@ export function CtaAndFooterSection({ onNominate }: CtaAndFooterSectionProps) {
         className="border-t border-white/10 bg-[#120624] pt-16 pb-8 text-purple-100"
       >
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-10">
-          <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-12">
+          <div className="grid grid-cols-2 gap-x-6 gap-y-10 sm:gap-10 lg:grid-cols-12">
             {/* Brand + Contact + Socials */}
-            <div className="space-y-5 lg:col-span-4">
+            <div className="col-span-2 space-y-5 sm:col-span-1 lg:col-span-4">
               <AppLogo variant="dark" to="/" logoHeightClassName="h-11" />
               <p className="max-w-sm text-sm leading-[1.7] text-purple-200/75">
                 A prestigious platform to recognize talent, innovation and
@@ -214,7 +214,7 @@ export function CtaAndFooterSection({ onNominate }: CtaAndFooterSectionProps) {
             </div>
 
             {/* Quick Links */}
-            <div className="space-y-4 lg:col-span-2">
+            <div className="min-w-0 space-y-4 lg:col-span-2">
               <h4 className="font-heading text-xs font-bold tracking-[0.2em] text-white uppercase">
                 Quick Links
               </h4>
@@ -237,7 +237,7 @@ export function CtaAndFooterSection({ onNominate }: CtaAndFooterSectionProps) {
             </div>
 
             {/* Categories */}
-            <div className="space-y-4 lg:col-span-2">
+            <div className="min-w-0 space-y-4 lg:col-span-2">
               <h4 className="font-heading text-xs font-bold tracking-[0.2em] text-white uppercase">
                 Categories
               </h4>
@@ -260,7 +260,7 @@ export function CtaAndFooterSection({ onNominate }: CtaAndFooterSectionProps) {
             </div>
 
             {/* Newsletter & Portal Support */}
-            <div className="space-y-6 lg:col-span-4">
+            <div className="col-span-2 space-y-6 sm:col-span-1 lg:col-span-4">
               <div className="space-y-3">
                 <h4 className="font-heading text-xs font-bold tracking-[0.2em] text-white uppercase">
                   Stay Updated

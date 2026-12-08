@@ -79,7 +79,7 @@ export function CategoriesSection({
               onRetry={() => awardsQuery.refetch()}
             />
           ) : awardsQuery.data && awardsQuery.data.awards.length > 0 ? (
-            <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+            <div className="flex flex-wrap justify-center gap-6">
               {awardsQuery.data.awards.map((award, index) => {
                 const isLavender = index % 2 === 0
                 return (
@@ -87,8 +87,8 @@ export function CategoriesSection({
                     key={award.id}
                     className={
                       isLavender
-                        ? "group relative flex flex-col justify-between overflow-hidden rounded-[24px] border border-[#E9DDFB] bg-[#F5F2FF] p-7 shadow-[0_4px_24px_rgba(0,0,0,0.03)] transition-all duration-300 hover:-translate-y-1 hover:border-[#6D28D9]/40 hover:shadow-lg"
-                        : "group relative flex flex-col justify-between overflow-hidden rounded-[24px] border border-[#FCE6C2] bg-[#FEF7EA] p-7 shadow-[0_4px_24px_rgba(0,0,0,0.03)] transition-all duration-300 hover:-translate-y-1 hover:border-[#F59E0B]/50 hover:shadow-lg"
+                        ? "group relative flex w-full flex-col justify-between overflow-hidden rounded-[24px] border border-[#E9DDFB] bg-[#F5F2FF] p-7 shadow-[0_4px_24px_rgba(0,0,0,0.03)] transition-all duration-300 hover:-translate-y-1 hover:border-[#6D28D9]/40 hover:shadow-lg sm:w-[calc(50%-12px)] lg:w-[calc(25%-18px)]"
+                        : "group relative flex w-full flex-col justify-between overflow-hidden rounded-[24px] border border-[#FCE6C2] bg-[#FEF7EA] p-7 shadow-[0_4px_24px_rgba(0,0,0,0.03)] transition-all duration-300 hover:-translate-y-1 hover:border-[#F59E0B]/50 hover:shadow-lg sm:w-[calc(50%-12px)] lg:w-[calc(25%-18px)]"
                     }
                   >
                     <div

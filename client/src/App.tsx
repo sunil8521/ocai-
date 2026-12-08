@@ -12,7 +12,6 @@ export function App() {
   const clearSession = useAuthStore((state) => state.clearSession)
 
   useEffect(() => {
-    window.localStorage.removeItem("ocai-awards-auth")
     let cancelled = false
 
     authApi

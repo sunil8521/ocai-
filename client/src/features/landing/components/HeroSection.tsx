@@ -32,7 +32,6 @@ const valueHighlights = [
     title: "OCAI Awards 2026",
     subtitle: "Nominations now open",
     tone: "gold" as const,
-    live: true,
   },
 ]
 
@@ -121,7 +120,7 @@ export function HeroSection({ onNominate }: HeroSectionProps) {
       <div className="relative z-20 mx-auto -mt-10 max-w-7xl px-4 sm:-mt-14 sm:px-6 lg:px-10">
         <div className="rounded-[24px] border border-purple-200/70 bg-white/95 p-4 shadow-[0_20px_50px_-14px_rgba(20,5,41,0.16)] backdrop-blur-md sm:px-7 sm:py-6">
           <div className="grid gap-4 sm:grid-cols-2 sm:gap-5 lg:grid-cols-4 lg:gap-0 lg:divide-x lg:divide-border/80">
-            {valueHighlights.map(({ icon: Icon, title, subtitle, tone, live }) => (
+            {valueHighlights.map(({ icon: Icon, title, subtitle, tone }) => (
               <div
                 key={title}
                 className="flex items-center gap-3.5 lg:px-6 lg:first:pl-1 lg:last:pr-1"
@@ -136,17 +135,9 @@ export function HeroSection({ onNominate }: HeroSectionProps) {
                   <Icon className="size-5 sm:size-5.5" />
                 </div>
                 <div className="min-w-0">
-                  <div className="flex items-center gap-2">
-                    <p className="font-heading text-sm font-bold leading-snug text-[#0F172A] sm:text-[15px]">
-                      {title}
-                    </p>
-                    {live && (
-                      <span
-                        className="inline-flex size-2 shrink-0 rounded-full bg-emerald-500 ring-2 ring-emerald-500/25"
-                        aria-hidden="true"
-                      />
-                    )}
-                  </div>
+                  <p className="font-heading text-sm font-bold leading-snug text-[#0F172A] sm:text-[15px]">
+                    {title}
+                  </p>
                   <p className="text-xs leading-snug text-[#64748B] sm:text-[13px]">
                     {subtitle}
                   </p>
